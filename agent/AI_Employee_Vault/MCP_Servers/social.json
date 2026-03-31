@@ -1,0 +1,82 @@
+{
+  "description": "Social media integrations for Facebook, Instagram, and Twitter",
+  "version": "1.0.0",
+  "tier": "Gold",
+
+  "servers": [
+    {
+      "name": "facebook",
+      "description": "Facebook Page integration",
+      "page_id": "${FACEBOOK_PAGE_ID}",
+      "access_token": "${FACEBOOK_ACCESS_TOKEN}",
+      "actions": [
+        {
+          "name": "create_post",
+          "approval_required": true,
+          "parameters": ["message", "link"]
+        },
+        {
+          "name": "get_insights",
+          "approval_required": false,
+          "parameters": ["metric", "period"]
+        }
+      ]
+    },
+    {
+      "name": "instagram",
+      "description": "Instagram Business integration",
+      "account_id": "${INSTAGRAM_ACCOUNT_ID}",
+      "access_token": "${INSTAGRAM_ACCESS_TOKEN}",
+      "actions": [
+        {
+          "name": "create_post",
+          "approval_required": true,
+          "parameters": ["caption", "image_url"]
+        },
+        {
+          "name": "get_insights",
+          "approval_required": false,
+          "parameters": ["metric", "period"]
+        }
+      ]
+    },
+    {
+      "name": "twitter",
+      "description": "Twitter/X integration",
+      "handle": "${TWITTER_HANDLE}",
+      "bearer_token": "${TWITTER_BEARER_TOKEN}",
+      "api_key": "${TWITTER_API_KEY}",
+      "api_secret": "${TWITTER_API_SECRET}",
+      "actions": [
+        {
+          "name": "create_tweet",
+          "approval_required": true,
+          "parameters": ["text", "media_ids"]
+        },
+        {
+          "name": "create_thread",
+          "approval_required": true,
+          "parameters": ["tweets"]
+        },
+        {
+          "name": "get_analytics",
+          "approval_required": false,
+          "parameters": ["tweet_id"]
+        }
+      ]
+    }
+  ],
+
+  "documentation": {
+    "facebook": "https://developers.facebook.com/docs/graph-api",
+    "instagram": "https://developers.facebook.com/docs/instagram-api",
+    "twitter": "https://developer.twitter.com/en/docs/twitter-api"
+  },
+
+  "setup_notes": [
+    "1. Facebook: Create app, get Page access token",
+    "2. Instagram: Link to Facebook Page, same token",
+    "3. Twitter: Apply for Developer account, create app",
+    "4. All tokens stored in environment variables"
+  ]
+}

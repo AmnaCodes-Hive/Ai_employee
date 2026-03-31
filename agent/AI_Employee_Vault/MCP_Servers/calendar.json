@@ -1,0 +1,53 @@
+{
+  "server_name": "google_calendar",
+  "description": "Google Calendar integration for scheduling and availability",
+  "version": "1.0.0",
+  "tier": "Gold",
+
+  "connection": {
+    "calendar_id": "primary",
+    "credentials_path": "${GOOGLE_CREDENTIALS_PATH}",
+    "token_path": "${GOOGLE_TOKEN_PATH}"
+  },
+
+  "actions": [
+    {
+      "name": "create_event",
+      "description": "Create a calendar event",
+      "approval_required": true,
+      "parameters": ["summary", "start", "end", "attendees", "description"]
+    },
+    {
+      "name": "list_events",
+      "description": "List events in date range",
+      "approval_required": false,
+      "parameters": ["time_min", "time_max", "max_results"]
+    },
+    {
+      "name": "check_availability",
+      "description": "Check if time slot is free",
+      "approval_required": false,
+      "parameters": ["start", "end"]
+    },
+    {
+      "name": "update_event",
+      "description": "Update existing event",
+      "approval_required": true,
+      "parameters": ["event_id", "updates"]
+    },
+    {
+      "name": "delete_event",
+      "description": "Delete calendar event",
+      "approval_required": true,
+      "parameters": ["event_id"]
+    }
+  ],
+
+  "documentation": "https://developers.google.com/calendar/api",
+  "setup_notes": [
+    "1. Enable Google Calendar API in Cloud Console",
+    "2. Create OAuth 2.0 credentials",
+    "3. Download credentials.json",
+    "4. Set GOOGLE_CREDENTIALS_PATH in environment"
+  ]
+}

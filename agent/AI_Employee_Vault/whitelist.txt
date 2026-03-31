@@ -1,0 +1,6 @@
+# Auto-Reply Whitelist
+# Add emails that can receive auto-replies
+
+client1@company.com, Client 1 - Warm up emails
+partner@business.com, Business Partner - Introductions
+networking@events.com, Networking - Follow ups

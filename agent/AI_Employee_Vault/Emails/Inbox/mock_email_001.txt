@@ -1,0 +1,4 @@
+From: client1@company.com
+Subject: Project Proposal Request
+
+Hi, I would like to discuss a new project with you. Can we schedule a call this week? Thanks!

@@ -1,0 +1,61 @@
+{
+  "server_name": "odoo_accounting",
+  "description": "Odoo Community ERP integration for accounting and business management",
+  "version": "1.0.0",
+  "tier": "Gold",
+
+  "connection": {
+    "url": "http://localhost:8069",
+    "database": "odoo_db",
+    "username": "admin",
+    "password": "${ODOO_PASSWORD}",
+    "protocol": "jsonrpc"
+  },
+
+  "actions": [
+    {
+      "name": "create_invoice",
+      "description": "Create a new customer invoice",
+      "approval_required": true,
+      "parameters": ["partner_id", "invoice_lines", "date"]
+    },
+    {
+      "name": "create_customer",
+      "description": "Create a new customer in CRM",
+      "approval_required": false,
+      "parameters": ["name", "email", "phone", "company"]
+    },
+    {
+      "name": "get_balance",
+      "description": "Get current account balance",
+      "approval_required": false,
+      "parameters": ["account_id"]
+    },
+    {
+      "name": "list_unpaid_invoices",
+      "description": "List all unpaid invoices",
+      "approval_required": false,
+      "parameters": ["partner_id"]
+    },
+    {
+      "name": "create_expense",
+      "description": "Record a business expense",
+      "approval_required": true,
+      "parameters": ["amount", "category", "description", "date"]
+    },
+    {
+      "name": "get_financial_summary",
+      "description": "Get revenue, expenses, and profit summary",
+      "approval_required": false,
+      "parameters": ["start_date", "end_date"]
+    }
+  ],
+
+  "documentation": "https://github.com/AlanOgic/mcp-odoo-adv",
+  "setup_notes": [
+    "1. Install Odoo 19+ Community locally",
+    "2. Enable JSON-RPC API in settings",
+    "3. Create dedicated API user",
+    "4. Set ODOO_PASSWORD in environment"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "url": "http://localhost:8069",
+  "database": "ai_employee_db",
+  "username": "admin",
+  "password": "admin",
+  "api_key": null
+}

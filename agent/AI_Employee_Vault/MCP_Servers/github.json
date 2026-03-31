@@ -1,0 +1,51 @@
+{
+  "server_name": "github_issues",
+  "description": "GitHub integration for issue tracking and project management",
+  "version": "1.0.0",
+  "tier": "Gold",
+
+  "connection": {
+    "token": "${GITHUB_TOKEN}",
+    "api_version": "2022-11-28"
+  },
+
+  "actions": [
+    {
+      "name": "create_issue",
+      "description": "Create a new GitHub issue",
+      "approval_required": true,
+      "parameters": ["repo", "title", "body", "labels", "assignees"]
+    },
+    {
+      "name": "comment_on_issue",
+      "description": "Add comment to existing issue",
+      "approval_required": true,
+      "parameters": ["repo", "issue_number", "body"]
+    },
+    {
+      "name": "list_open_issues",
+      "description": "List open issues in repository",
+      "approval_required": false,
+      "parameters": ["repo", "labels", "assignee"]
+    },
+    {
+      "name": "close_issue",
+      "description": "Close an issue",
+      "approval_required": true,
+      "parameters": ["repo", "issue_number"]
+    },
+    {
+      "name": "create_project_card",
+      "description": "Add card to GitHub Project",
+      "approval_required": false,
+      "parameters": ["project_id", "column_id", "content_id", "content_type"]
+    }
+  ],
+
+  "documentation": "https://docs.github.com/en/rest",
+  "setup_notes": [
+    "1. Create GitHub Personal Access Token",
+    "2. Set GITHUB_TOKEN in environment",
+    "3. Token needs repo and project scopes"
+  ]
+}

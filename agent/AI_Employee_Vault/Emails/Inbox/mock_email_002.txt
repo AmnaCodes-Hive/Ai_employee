@@ -1,0 +1,4 @@
+From: newsletter@tech.com
+Subject: Weekly Tech Updates
+
+Here are this week's top tech stories...

@@ -1,0 +1,40 @@
+{
+  "servers": [
+    {
+      "name": "email",
+      "description": "Send emails via Gmail SMTP",
+      "command": "python",
+      "args": [
+        "C:/Users/LENOVO/OneDrive/Documents/AI_Employee_Vault/Skills/email_mcp_server.py"
+      ],
+      "env": {
+        "GMAIL_USER": "your-email@gmail.com",
+        "GMAIL_APP_PASSWORD": "your-app-password"
+      }
+    },
+    {
+      "name": "linkedin",
+      "description": "Post to LinkedIn (requires manual approval)",
+      "command": "python",
+      "args": [
+        "C:/Users/LENOVO/OneDrive/Documents/AI_Employee_Vault/Skills/linkedin_mcp_server.py"
+      ],
+      "env": {
+        "LINKEDIN_EMAIL": "your-linkedin-email",
+        "LINKEDIN_PASSWORD": "your-linkedin-password"
+      }
+    }
+  ],
+  "approval_rules": {
+    "email": {
+      "auto_approve": false,
+      "requires_human": true,
+      "approval_folder": "Pending_Approval"
+    },
+    "linkedin": {
+      "auto_approve": false,
+      "requires_human": true,
+      "approval_folder": "Pending_Approval"
+    }
+  }
+}
